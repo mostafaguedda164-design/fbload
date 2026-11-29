@@ -41,10 +41,10 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-[100dvh] flex flex-col justify-between font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
+<body class="bg-slate-950 text-slate-100 min-h-[100dvh] pb-16 flex flex-col justify-between font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
     <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-3.5 py-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
@@ -68,7 +68,7 @@
         <div class="w-full max-w-xl">
 
             <!-- Title & Description -->
-            <div class="text-center mb-3 sm:mb-5 space-y-1">
+            <div class="text-center mb-2.5 sm:mb-5 space-y-1">
                 <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
                     حمّل فيديوهات <span class="text-brand-400">فيسبوك</span> بسهولة
                 </h2>
@@ -175,8 +175,13 @@
         </div>
     </main>
 
-    <!-- Adsterra Banner 320x50 مباشرة فوق حقوق النشر -->
-    <div class="px-3 pb-1.5 flex justify-center items-center min-h-[50px]">
+    <!-- Footer / حقوق النشر -->
+    <footer class="border-t border-slate-800 py-2 bg-slate-900/40 text-center text-[11px] text-slate-500">
+        <p>FBLoad 2026 ©</p>
+    </footer>
+
+    <!-- Adsterra Banner 320x50 مثبت فـ الأسفل باش يبان بلا ما تهبط -->
+    <div class="fixed bottom-0 inset-x-0 z-50 bg-slate-950/95 border-t border-slate-800/80 py-1 flex justify-center items-center">
         <script>
             atOptions = {
                 'key' : '6adf67ae2a7cd1d8d80e74002f3b924f',
@@ -188,11 +193,6 @@
         </script>
         <script data-cfasync="false" src="https://dcengg.org/22/6adf67ae2a7cd1d8d80e74002f3b924f"></script>
     </div>
-
-    <!-- Footer / حقوق النشر -->
-    <footer class="border-t border-slate-800 py-2 bg-slate-900/40 text-center text-[11px] text-slate-500">
-        <p>FBLoad 2026 ©</p>
-    </footer>
 
     <script>
         function isFacebookUrl(rawUrl) {
