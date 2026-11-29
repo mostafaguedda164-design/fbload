@@ -41,25 +41,20 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-[100dvh] flex flex-col justify-between font-sans selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-[100dvh] flex flex-col justify-between font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
     <!-- Header -->
     <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-3.5 py-2 sm:py-3 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-3.5 py-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-                    <i class="fa-brands fa-facebook-f text-xs sm:text-sm"></i>
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+                    <i class="fa-brands fa-facebook-f text-xs"></i>
                 </div>
                 <div>
-                    <h1 class="text-sm sm:text-base font-bold bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent leading-tight">FBLoad</h1>
-                    <p class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">Facebook Video Loader</p>
+                    <h1 class="text-sm font-bold bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent leading-tight">FBLoad</h1>
+                    <p class="text-[9px] text-slate-400 leading-tight">Facebook Video Loader</p>
                 </div>
             </div>
-
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block ml-1"></span>
-                Facebook
-            </span>
         </div>
     </header>
 
@@ -75,14 +70,6 @@
                 <p class="text-slate-400 text-[11px] sm:text-sm max-w-sm mx-auto">
                     لصق رابط الفيديو من فيسبوك وحمله مباشرة بجودة عالية
                 </p>
-            </div>
-
-            <!-- Compact Platform Badge -->
-            <div class="flex justify-center items-center gap-2 mb-3 sm:mb-6">
-                <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-0.5 sm:py-1 rounded-md border border-blue-500/30 text-blue-400 cursor-default">
-                    <i class="fa-brands fa-facebook text-xs sm:text-sm"></i>
-                    <span class="text-[10px] sm:text-[11px] font-medium text-slate-200">فيسبوك</span>
-                </div>
             </div>
 
             <!-- Download Form Box -->
@@ -116,6 +103,20 @@
                         <span>تحميل الفيديو</span>
                     </button>
                 </form>
+
+                <!-- Adsterra Banner 320x50 مباشرة تحت زر التحميل -->
+                <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex justify-center items-center min-h-[50px]">
+                    <script>
+                        atOptions = {
+                            'key' : '6adf67ae2a7cd1d8d80e74002f3b924f',
+                            'format' : 'iframe',
+                            'height' : 50,
+                            'width' : 320,
+                            'params' : {}
+                        };
+                    </script>
+                    <script data-cfasync="false" src="https://dcengg.org/22/6adf67ae2a7cd1d8d80e74002f3b924f"></script>
+                </div>
 
                 <!-- Error Box -->
                 <div id="err" class="hidden mt-2.5 p-2.5 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs flex items-start gap-2">
@@ -157,7 +158,7 @@
             </div>
 
             <!-- Features Quick Info -->
-            <div class="grid grid-cols-3 gap-2 mt-3 sm:mt-6">
+            <div class="grid grid-cols-3 gap-2 mt-2.5 sm:mt-6">
                 <div class="bg-slate-900/40 border border-slate-800/80 p-2 rounded-xl text-center space-y-0.5">
                     <i class="fa-solid fa-bolt text-brand-400 text-xs sm:text-sm"></i>
                     <h4 class="text-white font-semibold text-[10px] sm:text-[11px]">سريع</h4>
@@ -172,27 +173,8 @@
                 </div>
             </div>
 
-            <!-- Adsterra Banner 320x50 -->
-            <div class="mt-3 flex justify-center items-center min-h-[50px]">
-                <script>
-                    atOptions = {
-                        'key' : '6adf67ae2a7cd1d8d80e74002f3b924f',
-                        'format' : 'iframe',
-                        'height' : 50,
-                        'width' : 320,
-                        'params' : {}
-                    };
-                </script>
-                <script data-cfasync="false" src="https://dcengg.org/22/6adf67ae2a7cd1d8d80e74002f3b924f"></script>
-            </div>
-
         </div>
     </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 py-2 sm:py-4 bg-slate-900/40 text-center text-[10px] sm:text-[11px] text-slate-500">
-        <p>© 2026 FBLoad</p>
-    </footer>
 
     <script>
         function isFacebookUrl(rawUrl) {
