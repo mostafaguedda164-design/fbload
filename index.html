@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBLoad | تحميل فيديوهات فيسبوك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(56, 189, 248, 0.45); }
+        }
+        .glow-effect {
+            animation: pulse-glow 3s infinite;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-brand-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">FBLoad</h1>
+                    <p class="text-[10px] text-slate-400">Facebook Video Loader</p>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block ml-1.5"></span>
+                Facebook
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6 lg:p-8">
+        <div class="w-full max-w-xl">
+
+            <!-- Title & Description -->
+            <div class="text-center mb-5 space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    حمّل فيديوهات <span class="text-brand-400">فيسبوك</span> بسهولة
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto">
+                    لصق رابط الفيديو من فيسبوك وحمله مباشرة بجودة عالية
+                </p>
+            </div>
+
+            <!-- Compact Platform Badge -->
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-md border border-blue-500/30 text-blue-400 cursor-default">
+                    <i class="fa-brands fa-facebook text-sm"></i>
+                    <span class="text-[11px] font-medium text-slate-200">فيسبوك</span>
+                </div>
+            </div>
+
+            <!-- Download Form Box -->
+            <div class="glass-panel p-4 sm:p-6 rounded-2xl shadow-xl glow-effect transition duration-300">
+                <form id="downloadForm" onsubmit="event.preventDefault(); downloadVid();" class="space-y-3">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-link text-xs"></i>
+                        </div>
+                        <input
+                            type="url"
+                            id="vidUrl"
+                            placeholder="حط رابط فيديو فيسبوك هنا..."
+                            required
+                            class="w-full pr-10 pl-20 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-xs sm:text-sm transition"
+                        >
+                        <button
+                            type="button"
+                            onclick="pasteClipboard()"
+                            class="absolute left-1.5 top-1.5 bottom-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-lg border border-slate-700 transition flex items-center gap-1">
+                            <i class="fa-regular fa-paste text-[10px]"></i>
+                            لصق
+                        </button>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="btn"
+                        class="w-full py-3 bg-gradient-to-r from-blue-600 to-brand-500 hover:from-blue-500 hover:to-brand-400 text-white font-bold rounded-xl shadow-md shadow-blue-600/30 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل الفيديو</span>
+                    </button>
+                </form>
+
+                <!-- Error Box -->
+                <div id="err" class="hidden mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-exclamation text-sm mt-0.5 shrink-0"></i>
+                    <span id="errText">حدث خطأ أثناء معالجة الرابط.</span>
+                </div>
+
+                <!-- Result Card -->
+                <div id="res" class="hidden mt-4 bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-3 items-center">
+                        <div class="relative w-full sm:w-32 h-28 rounded-lg overflow-hidden bg-slate-800 shrink-0">
+                            <img id="thumb" src="" alt="صورة الفيديو" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                <i class="fa-solid fa-circle-play text-white/80 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow space-y-1.5 text-right w-full">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                جاهز للتنزيل
+                            </span>
+                            <h3 id="title" class="text-white font-semibold text-xs sm:text-sm line-clamp-2 leading-snug">
+                                عنوان الفيديو
+                            </h3>
+                            <p class="text-[11px] text-slate-400">انقر أدناه للتحميل</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800 flex flex-col sm:flex-row gap-2">
+                        <a id="dlLink" href="#" target="_blank" download rel="noopener noreferrer"
+                           class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-center shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>تنزيل الآن</span>
+                        </a>
+                        <button onclick="resetForm()" class="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-lg text-center transition">
+                            رابط جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Quick Info -->
+            <div class="grid grid-cols-3 gap-2 mt-6">
+                <div class="bg-slate-900/40 border border-slate-800/80 p-2.5 rounded-xl text-center space-y-0.5">
+                    <i class="fa-solid fa-bolt text-brand-400 text-sm"></i>
+                    <h4 class="text-white font-semibold text-[11px]">سريع</h4>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-800/80 p-2.5 rounded-xl text-center space-y-0.5">
+                    <i class="fa-solid fa-shield-halved text-brand-400 text-sm"></i>
+                    <h4 class="text-white font-semibold text-[11px]">مجاني</h4>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-800/80 p-2.5 rounded-xl text-center space-y-0.5">
+                    <i class="fa-solid fa-mobile-screen text-brand-400 text-sm"></i>
+                    <h4 class="text-white font-semibold text-[11px]">لكل الأجهزة</h4>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-4 bg-slate-900/40 text-center text-[11px] text-slate-500">
+        <p>© 2026 FBLoad</p>
+    </footer>
+
+    <script>
+        function isFacebookUrl(rawUrl) {
+            try {
+                const host = new URL(rawUrl).hostname.toLowerCase();
+                return host.includes('facebook.com') || host.includes('fb.watch') || host.includes('fb.com');
+            } catch {
+                return false;
+            }
+        }
+
+        async function pasteClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('vidUrl').value = text;
+                }
+            } catch (err) {
+                const input = document.getElementById('vidUrl');
+                input.focus();
+                document.execCommand('paste');
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('vidUrl').value = '';
+            document.getElementById('res').classList.add('hidden');
+            document.getElementById('err').classList.add('hidden');
+            document.getElementById('vidUrl').focus();
+        }
+
+        async function downloadVid() {
+            const urlInput = document.getElementById('vidUrl');
+            const url = urlInput.value.trim();
+            const btn = document.getElementById('btn');
+            const errBox = document.getElementById('err');
+            const errText = document.getElementById('errText');
+            const resBox = document.getElementById('res');
+            const thumb = document.getElementById('thumb');
+            const title = document.getElementById('title');
+            const dlLink = document.getElementById('dlLink');
+
+            if (!url) {
+                errText.textContent = "حط رابط الفيديو الأول!";
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!isFacebookUrl(url)) {
+                errText.textContent = "هاد الموقع مخصص غير لفيديوهات فيسبوك.";
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>جاري الجلب...</span>';
+            errBox.classList.add('hidden');
+            resBox.classList.add('hidden');
+
+            try {
+                const response = await fetch('https://multi-platform-video-downloader.p.rapidapi.com/extract', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-rapidapi-host': 'multi-platform-video-downloader.p.rapidapi.com',
+                        'x-rapidapi-key': '31ac8b8b46mshd5e68c1165cac33p13bd60jsne403737a668d'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+                console.log(data);
+
+                const videoLink = data.url || data.download_url || (data.medias && data.medias[0] && data.medias[0].url) || (data.data && data.data.url);
+
+                if (videoLink) {
+                    title.textContent = data.title || "الفيديو جاهز للتحميل";
+                    dlLink.href = videoLink;
+
+                    if (data.thumbnail) {
+                        thumb.src = data.thumbnail;
+                    } else {
+                        thumb.src = "https://placehold.co/400x300/0f172a/38bdf8?text=FBLoad";
+                    }
+
+                    resBox.classList.remove('hidden');
+                } else {
+                    throw new Error(data.message || "ما قدرناش نجبدو رابط الفيديو، تأكد من الرابط أو الباقة.");
+                }
+            } catch (e) {
+                errText.textContent = "خطأ: " + e.message;
+                errBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-download"></i><span>تحميل الفيديو</span>';
+            }
+        }
+    </script>
+</body>
+</html>
